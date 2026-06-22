@@ -1,0 +1,206 @@
+/* รีเซ็ตค่าเริ่มต้นและตั้งค่าฟอนต์ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f8f9fa;
+}
+
+/* ================= การตกแต่ง Footer (สีเข้ม + ตัวอักษรสีขาว) ================= */
+.site-footer {
+    background-color: #1a202c; /* พื้นหลังสีเข้ม (Dark Charcoal) */
+    color: #ffffff;            /* ตัวอักษรสีขาว */
+    padding: 60px 0 20px 0;
+    font-size: 0.95rem;
+}
+
+/* จัดเลย์เอาต์บล็อกใน Footer ด้วย Grid */
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 2fr; /* แบ่งสัดส่วนบนหน้าจอคอมพิวเตอร์ */
+    gap: 40px;
+}
+
+.footer-block h3 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 8px;
+    color: #fff;
+    letter-spacing: 0.5px;
+}
+
+/* เพิ่มเส้นใต้หัวข้อเพื่อความสวยงาม */
+.footer-block h3::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 40px;
+    height: 3px;
+    background-color: #3182ce; /* เส้นใต้สีฟ้าไฮไลท์ */
+    border-radius: 2px;
+}
+
+/* รายละเอียดบล็อกข้อมูลหน่วยงานและติดต่อ */
+.footer-block p {
+    color: #a0aec0; /* สีเทาอ่อนเพื่อให้สบายตาและอ่านง่าย */
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.footer-block p i {
+    margin-right: 10px;
+    color: #3182ce; /* สีไอคอนการติดต่อ */
+    width: 20px; /* ล็อกความกว้างไอคอนให้ตรงกัน */
+    text-align: center;
+}
+
+/* ================= เมนูเว็บไซต์และการทำเอฟเฟกต์ Hover ================= */
+.footer-menu ul {
+    list-style: none;
+}
+
+.footer-menu ul li {
+    margin-bottom: 12px;
+}
+
+.footer-menu ul li a {
+    color: #a0aec0;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+    padding: 4px 0; /* เพิ่มพื้นที่กดเล็กน้อย */
+}
+
+.footer-menu ul li a i {
+    font-size: 0.75rem;
+    margin-right: 8px;
+    transition: transform 0.3s ease;
+}
+
+/* เอฟเฟกต์ Hover */
+.footer-menu ul li a:hover {
+    color: #ffffff;             
+    padding-left: 6px;          
+}
+
+.footer-menu ul li a:hover i {
+    transform: translateX(4px); 
+}
+
+/* ไอคอนโซเชียลมีเดีย */
+.social-icons {
+    margin-top: 20px;
+}
+
+.social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: #2d3748;
+    color: #a0aec0;
+    border-radius: 50%;
+    margin-right: 12px;
+    text-decoration: none;
+    transition: 0.3s ease;
+    font-size: 1.1rem;
+}
+
+/* เอฟเฟกต์ Hover บนไอคอนโซเชียล */
+.social-icons a:hover {
+    color: #fff;
+    transform: translateY(-4px);
+}
+.social-icons a.icon-fb:hover { background-color: #1877f2; }
+.social-icons a.icon-line:hover { background-color: #06c755; }
+.social-icons a.icon-yt:hover { background-color: #ff0000; }
+
+/* ================= ส่วนลิขสิทธิ์ด้านล่างสุด ================= */
+.footer-bottom {
+    text-align: center;
+    margin-top: 50px;
+    padding: 25px 20px 5px 20px;
+    border-top: 1px solid #2d3748; 
+}
+
+.footer-bottom p {
+    color: #718096;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   Responsive Design (รองรับมือถือและแท็บเล็ต)
+   ========================================================================== */
+
+/* ปรับแต่งสำหรับแท็บเล็ต (หน้าจอกว้างไม่เกิน 992px) */
+@media (max-width: 992px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr; /* ปรับเหลือ 2 คอลัมน์ */
+        gap: 30px;
+    }
+    
+    /* ให้บล็อกแรก (เกี่ยวกับเรา) ขยายเต็มความกว้างแถวแรก */
+    .about-agency {
+        grid-column: span 2;
+    }
+}
+
+/* ปรับแต่งสำหรับมือถือ (หน้าจอกว้างไม่เกิน 576px) */
+@media (max-width: 576px) {
+    .site-footer {
+        padding: 40px 0 20px 0; /* ลด padding ลงเล็กน้อย */
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr; /* ยุบเหลือ 1 คอลัมน์ ทุกบล็อกเรียงแนวดิ่ง */
+        gap: 35px; /* เว้นระยะห่างระหว่างบล็อกให้พอดี */
+    }
+
+    .about-agency {
+        grid-column: span 1; /* กลับมาเป็น 1 คอลัมน์ปกติ */
+    }
+
+    .footer-block h3 {
+        font-size: 1.15rem;
+        margin-bottom: 15px;
+    }
+
+    /* เพิ่มขนาดพื้นที่คลิกของเมนูในมือถือ (Touch Target) เพื่อให้กดง่ายขึ้น */
+    .footer-menu ul li {
+        margin-bottom: 0;
+    }
+    
+    .footer-menu ul li a {
+        display: block;
+        padding: 10px 0; /* กว้างขึ้น นิ้วจิ้มง่ายขึ้นไม่หลุด */
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* เพิ่มเส้นคั่นบางๆ ในมือถือ */
+    }
+
+    /* จัดไอคอนโซเชียลให้อยู่กึ่งกลางสัดส่วนหน้าจอ */
+    .social-icons {
+        display: flex;
+        justify-content: flex-start;
+        gap: 5px;
+    }
+    
+    .social-icons a {
+        width: 44px; /* ขนาดมาตรฐานที่แนะนำสำหรับปุ่มบนมือถือ */
+        height: 44px;
+    }
+
+    .footer-bottom {
+        margin-top: 40px;
+        padding-top: 20px;
+    }
+}
